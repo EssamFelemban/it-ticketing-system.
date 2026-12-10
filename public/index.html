@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Ticketing System | Yanbu Cement</title>
+  <script>window.APP_BASE=__APP_BASE_JSON__;window.FUSION_AUTH=__FUSION_AUTH_JS__;</script>
+  <style>
+    :root {
+      --navy: #0d2b55;
+      --navy-2: #163c72;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #f2f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-border: #cbd5e1;
+      --danger: #b91c1c;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--accent);
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+    }
+    .logo-box img { height: 48px; width: auto; display: block; }
+    .brand-text h1 { margin: 0; font-size: 1.2rem; font-weight: 600; letter-spacing: 0.01em; }
+    .brand-text p { margin: 2px 0 0; font-size: 0.82rem; color: #b8c7dd; }
+    .header-date { font-size: 0.85rem; color: #b8c7dd; }
+
+    /* ---------- Layout ---------- */
+    main { max-width: 1200px; margin: 0 auto; padding: 28px 32px 48px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .value { font-size: 1.7rem; font-weight: 700; margin-top: 2px; color: var(--navy); }
+    .stat.in-progress { border-left-color: #6366f1; }
+    .stat.resolved { border-left-color: #16a34a; }
+    .stat.critical { border-left-color: #dc2626; }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 24px; }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-header h2 { margin: 0; font-size: 1rem; color: var(--navy); }
+    .card-body { padding: 20px; }
+
+    /* ---------- Forms ---------- */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .field input:focus, .field select:focus, .field textarea:focus,
+    .toolbar select:focus, .toolbar input:focus, .admin-table select:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.35);
+      border-color: var(--accent);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; padding: 11px 16px; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--input-border); }
+    .btn-secondary:hover { background: #f8fafc; }
+    .btn-ghost { background: transparent; color: var(--accent); padding: 6px 10px; }
+    .btn-ghost:hover { background: #eff6ff; }
+    .btn-danger { background: #fff; color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fef2f2; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+    /* ---------- Toolbar ---------- */
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .toolbar select, .toolbar input {
+      padding: 7px 10px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    /* ---------- Ticket list ---------- */
+    .ticket {
+      border: 1px solid var(--border);
+      border-left: 4px solid #94a3b8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: box-shadow 0.15s;
+    }
+    .ticket:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .ticket.low { border-left-color: #38bdf8; }
+    .ticket.medium { border-left-color: #f59e0b; }
+    .ticket.high { border-left-color: #f97316; }
+    .ticket.critical { border-left-color: #dc2626; }
+    .ticket.closed { background: #f8fafc; opacity: 0.85; }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ticket-subject { margin: 0; font-size: 0.98rem; color: var(--navy); }
+    .ticket-id { font-size: 0.75rem; color: var(--muted); font-weight: 500; margin-left: 6px; font-family: ui-monospace, Consolas, monospace; }
+    .ticket-meta { font-size: 0.82rem; color: var(--muted); margin: 6px 0 8px; }
+    .ticket-desc { margin: 0 0 10px; white-space: pre-wrap; color: #334155; }
+    .ticket-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ticket-foot small { color: var(--muted); }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .priority-low { background: #e0f2fe; color: #075985; }
+    .priority-medium { background: #fef3c7; color: #92400e; }
+    .priority-high { background: #ffedd5; color: #9a3412; }
+    .priority-critical { background: #fee2e2; color: #991b1b; }
+    .status-open { background: #dbeafe; color: #1e40af; }
+    .status-in-progress { background: #e0e7ff; color: #3730a3; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-resolved { background: #dcfce7; color: #166534; }
+    .status-closed { background: #e2e8f0; color: #334155; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      border: 1px dashed var(--input-border);
+      border-radius: 8px;
+    }
+
+    /* ---------- Admin ---------- */
+    .admin-login { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .admin-login .field { margin-bottom: 0; flex: 1; min-width: 220px; }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .admin-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .admin-table select {
+      padding: 6px 8px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    .admin-table .actions { display: flex; gap: 6px; white-space: nowrap; }
+    .hidden { display: none !important; }
+
+    /* ---------- Notifications ---------- */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      z-index: 1000;
+      animation: slideIn 0.25s ease-out;
+    }
+    .toast.success { background: #15803d; }
+    .toast.error { background: #b91c1c; }
+    .toast.info { background: var(--navy-2); }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 0 32px 28px;
+    }
+
+    .btn-export { width: auto; padding: 7px 14px; font-size: 0.85rem; }
+
+    /* ---------- ITSM extensions ---------- */
+    .itsm-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 18px}
+    .tool-card{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px}
+    .tool-card strong{display:block;color:var(--navy);font-size:1.15rem}
+    .tool-card span{font-size:.78rem;color:var(--muted)}
+    .admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+    .admin-toolbar input,.admin-toolbar select{padding:8px 10px;border:1px solid var(--input-border);border-radius:6px;font:inherit;min-width:160px}
+    .admin-table select{max-width:150px}
+    .ticket-extra{font-size:.8rem;color:#475569;margin:8px 0}
+    .ticket-extra b{color:#334155}
+    .assign-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+    .assign-row label{font-size:.82rem;color:#475569;font-weight:600}
+    .assign-row select{padding:6px 8px;border:1px solid var(--input-border);border-radius:6px;font:inherit;min-width:220px}
+    .note-list{max-height:180px;overflow:auto;padding-left:18px;font-size:.82rem}
+    .note-list li{margin:5px 0}
+    .kb-item{padding:10px 0;border-bottom:1px solid var(--border)}
+    .kb-item:last-child{border-bottom:0}
+    .kb-item strong{color:var(--navy)}
+    .pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#eff6ff;color:#1d4ed8;font-size:.72rem;font-weight:700}
+    .inline-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .section-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:700px){.section-grid{grid-template-columns:1fr}}
+
+    /* ---------- Administration: comment box ---------- */
+    .admin-comment {
+      display: block;
+      width: 200px;
+      min-width: 150px;
+      max-width: 100%;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      background: #fff;
+      resize: both;
+    }
+    .admin-comment:focus { outline: none; border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(22, 60, 114, 0.12); }
+
+    /* ---------- Activity log ---------- */
+    .activity-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .activity-toolbar select {
+      padding: 7px 10px;
+      border: 1px solid var(--input-border);
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.85rem;
+      background: #fff;
+      min-width: 200px;
+    }
+    .activity-count { margin-inline-start: auto; font-size: 0.82rem; color: var(--muted); }
+    .activity-scroll { max-height: 70vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .activity-table thead th { position: sticky; top: 0; z-index: 1; }
+    .activity-table td { vertical-align: top; }
+    .activity-table tbody tr:hover { background: #f8fafc; }
+    .activity-table .col-date { width: 150px; white-space: nowrap; }
+    .activity-table .col-date small { color: var(--muted); }
+    .activity-table .col-ticket { width: 230px; }
+    .activity-table .col-action { width: 150px; }
+    .activity-table .col-details { min-width: 240px; }
+    .activity-table .col-by { width: 160px; }
+    .activity-table .ticket-no { font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .activity-table .ticket-subject { color: var(--muted); font-size: 0.78rem; margin-top: 2px; overflow-wrap: anywhere; }
+    .activity-table .details { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; max-width: 480px; }
+    .act-badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; white-space: nowrap; }
+    .act-created { background: #dcfce7; color: #166534; }
+    .act-updated { background: #dbeafe; color: #1e40af; }
+    .act-it { background: #fef3c7; color: #92400e; }
+    .act-comment { background: #ede9fe; color: #5b21b6; }
+    .act-closed { background: #e2e8f0; color: #334155; }
+    .act-other { background: #f1f5f9; color: #475569; }
+
+    /* ---------- Box layout (Administration and Activity log) ---------- */
+    .activity-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .act-tile {
+      text-align: start;
+      font: inherit;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--tile, var(--navy-2));
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .act-tile strong { display: block; font-size: 1.3rem; }
+    .act-tile span { font-size: 0.78rem; color: var(--muted); }
+    .act-tile:hover { background: #f8fafc; }
+    .act-tile.active { box-shadow: 0 0 0 2px var(--tile, var(--navy-2)); }
+    .itsm-tools .tool-card { border-top: 4px solid var(--navy-2); box-shadow: var(--shadow); background: #fff; }
+
+    /* ---------- Authentication ---------- */
+    
+    .auth-screen{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.58)}
+    .auth-card{width:min(100%,460px);background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 35px rgba(15,23,42,.12);overflow:hidden}
+    .auth-head{background:var(--navy);color:#fff;padding:24px 28px}.auth-head h1{margin:0;font-size:1.35rem}.auth-head p{margin:6px 0 0;color:#cbd5e1}
+    .auth-body{padding:26px 28px}.auth-tabs{display:flex;gap:8px;margin-bottom:20px}.auth-tabs button{flex:1;padding:10px;border:1px solid var(--border);border-radius:7px;background:#f8fafc;font:inherit;font-weight:600;cursor:pointer}.auth-tabs button.active{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+    .auth-hint{font-size:.78rem;color:var(--muted);margin-top:14px}.user-bar{display:flex;align-items:center;gap:10px;color:#dbeafe;font-size:.85rem}.user-bar button{border:1px solid #64748b;background:transparent;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+    .ticket-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+    /* ---------- Main navigation ---------- */
+    .main-nav{background:#fff;border-bottom:1px solid var(--border);box-shadow:var(--shadow);padding:0 32px;display:flex;gap:6px;align-items:center;overflow-x:auto}
+    .nav-link{border:0;background:transparent;color:#475569;padding:14px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+    .nav-link:hover{background:#f8fafc;color:var(--navy)}
+    a.nav-link{text-decoration:none;display:inline-block}
+    body.auth-page main{display:none}
+    body.auth-page .auth-screen{position:static;background:none;padding:40px 24px 60px;min-height:65vh}
+    .nav-link.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .page-view{display:none}
+    .page-view.active{display:block}
+    @media(max-width:640px){.main-nav{padding:0 10px}.nav-link{padding:13px 12px}}
+
+    /* ---------- Language switch (layout stays left-to-right) ---------- */
+    .lang-select{padding:5px 8px;border:1px solid var(--input-border);border-radius:6px;font:inherit;font-size:.82rem;background:#fff;color:#334155;cursor:pointer}
+    html[lang="ar"] body{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .columns { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .site-header, main { padding-left: 16px; padding-right: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .header-date { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALwAAABNCAYAAAAchw4XAAAb6ElEQVR4Ae1dh18VR9f+/qwXpdsFa+zdWMOlKvpqYmLeqLHFmhi7CAJ2jd1XxY6CJbEjImKlBrHQpNzn+z1ndvbuXi4lyjXkZa+/ZXfamZkzz5w9c+bM+n9wfg4HOhEH/q8T9dXpqsMBOIB3QNCpOOAAvlMNt9NZB/AOBjoVBxzAd6rhdjrrAN7BQKfigAP4TjXcTmcdwDsY6FQccADfqYbb6awDeAcDnYoDDuA71XA7nXUA72CgU3HAAXynGm6nsw7gHQx0Kg44gO9Uw+101gG8g4FOxQEH8J1quJ3OOoB3MNCpOOAAvlMNt9NZB/AOBjoVB/42wLvdbjS6m/KaUYXllbj1uAQ3HxXj3tMyVNXWwzsry/Oy/uwha4rz3JE58DnH7W8BPDvIq9G4S8DodT2A7zZkoIcrBd1caejp2oZLtwvQYIG8Wd4o4xlMUnR+Dgea58BnBzylMkFd8q4WW3+7gqI3VQJ8NpFwLa+qx8DEnQh17UFo9F6EuXbip/RM1BmTgxhn+Uu3niLr3nMjvgnyLdOj+c77eks0n/t/LKUpy/7HOui7O58V8ORxbSOw68w99J+Rhm6uVExZdAj3n1fgA4Cnf1Zj5uoTAvIQA/AEfo/oVOw7l4vqBqCmETie/QQR8ano7kpB4tpTeFLy1nxbsA77WDYv9RsaGoQr3qqRb1Y5sf7lQKP3wPmlus8KeEIv8/YT9HBtR2j0HoRE70G4axe6u1IREZ8u9zDXLkmjdNcX83VzpSMyPh39EnYi3JVm5GH5nRg7Lx2V9W78nvMCtx69RO7TYnMCkGv2CeDh4769uz0BH0/+mwju5hvlox3NR7FnzU/o5ssxxcIVH4sp//W9aavevXuHgwf24eDB/SgpKWmaoR1jPivgycT39UDv6B0mmDWow10K4JTsWrrru84jk0RL/uj9hsqTjmVpWbj75CWOXb6D5cnnkHnnOd5U1liH1CfLWgM8C3kPvHfYJ+EWIuvr6xAb/RXiYqJQX0fl7ON/BU8eY9TIYdi5Mw0pSVsxetQIvHzxrA0EG7Fk8UKMHzsaZWV/HWCfygPdQNLh9ezpU4QGdkFIUFdcv56tk/1y/+yAryTgY1KbAD7UtVtUGao5PaJ2oHfMDkTEpaGHa4eoPuGudIS5dpu6vZ4E1PHX7L2G+09eIeN6LrYfycbtx4V4V11jB6tFoGlOtgZ4PSA6f3vc3759i+7hIegRHop3b98JyY8CkBvIzrqK4KAA/PCf+fhm7myEBHfF7Vu/K5otNrYRI4cPQUhQF9y/f9fOJ6OctU36Wd9bJN3GRCstD+ADcOOfDHhijFoyX7q8KM8OXc4TNUQBdp+oJrTGDJuzB7/su4Yr91+i9F09PriBOrhRWQc8fPkWBy7cReKa0zIBwqOU2sM3ACfB2O8O4nUtcDuvEPcKipD3skypNDRbaqB7mTA5Li0B3jMgbnz48AGvX5ejof7TJLKm+fhxHvIf57cADd3o5rMoWm48f/5U2ldbW4OXL1/aVZXmi6OoqBB3bt9RYG+mOl1HfV2d1KHb3wLZNidZaQnggwIQEqQA30xz2ky7pYx+k/BsdJ0bWLfnKo5eeYirD15h46Gb6BWbZkhpgnUXvpi1CwfPPwQlf4ObE4OvOU+TBbMSryZM7qs3mLvutOj7VHE4cajHx644ias5hXj46i0OnL+L+wUlpnZrIech3ArgGxrqcfL4ccS4pqNbaBBCgwLQs1sofly0ANVV1TY6KuDG5C8nYNzY0Th29LCPdBWVl5eL8WNGYvyYUXiS3xT0NTU1kjZu7ChcvHjepKMBknU1ExF9eiKid08D4Fa1y435330j5Tdu+FXArMuREPlA/tbW1oL02YYLF86Zddgf3Mi8fBFTJ01AWHBXhAZ1wbjRIyW/SbMJY3WERdAIUU/YVtYYaG/A29vRviG/AZ6S/eiVPPSMShZ7OqU4gRnq2icXF6EzV59E4Zsa2YDSrNLdy8l9iPfv3zd53TIfLTp8U0TEpUJL+7DoXaL6UCXiInjygoOoavAIeE3Xem9OwlOiTxo/VvTKsKAAuKZNRlysC6GBAXL9vHa1SUa32+1uRK9uYZK+Mz3VTNcPOh9VCE3n4YMcnWzeq6oqpV7mOXH8aJMO7NqZJuV79QhTgLbJdDemT/5S0hct/N4n71hRdU21qDOUqMePHTHrtj5cunheAT0wAAMieqN3r25CNzwkELm5D42s1gWz6uGrVy/RP7IPBkT2xc0bN6V18bEuCaen7ZByPy74AQMi++CbOf+W/j17ViACRUt4azva+9kvgGfX39U2YvhcJcW1vq3VGOrj8zdliFTXQLB2jFLg6LET2LxlGy5dvoIqL4nKMpxQWQ+LxTypJP1ukfYhrn2y6CXw9597gEbr68JaibeEtzTkxYsXJui++/Zr1NVxirkxd1aiDHp01LQmQGRES4DXVd+7d0doENBWwLPPvJoAnjVb+rB503opP6B/X1u8om8HvK7T+15DwMsiMQDHfALejSkTx0s98XEx4EK7oqIc/fr0lLj1v/7iTdIMc9EcZgiG7KxsUBBoWtu2bpZ8K5YuETp80/G188+V8AZoeLvx8AX6RCvzoxXwlMQxy4+LtUYPpAVr5iAS8Bs2bpZry9YkXM3OMtM0dwn6078/R3fXDkNNUpYbreZELdqHegtYdDl9t0p43Ram8c2yZfMG9OoWKsCPiZqG4qJXGD96hAzUimWLWwR8ug8Jr9cSrUn46uoqc7KJhDcAr9uXvH2btKF7WBAIXFFSzD4qwBNwlPD86XK6z7yznLKKWABvHQS40S00UBbE5JGi4UZifIzUveAHRdukqcfd7cYLA/BsQ3YWx6wp4NetWS10hg8d/A8HvMkBJYGPZz8VNYMADImh2XEPIhNS8aysUo+/pYT90Qp4DXzvwSOfuQO7PPWSZSFMnX43Rn6zDy9eV7VYjxXw9toVUPJyczFkYD8ZnG4hgXL/YkAkSkqKm9BVKg0nSAB8qTSKvlusIlqlyXnwoMnEUYAPQEjXfymVxgvw165lSR2ksWnjegGUp+0E/ERJV4C3odjMpgCv1DOrSqNzFxcVCQ22YfmyHw2TgxtzEhMknlahJgwQ6vb+US3igmzMiKFSjusKFly7coWERw4f6gF84L8QEvgPttKQeVQEJi04gjBzcZmObUd+F3XE5L7XQ2Oj0gsJ+PUbNplSnqBXgFfpXHzxx7+l7z/Izq12R+gWnYbfLufY/G+8qpGgHfCKLuvg1djYIIvPUcO+kMHRIJ04dhRWrfwJ1OO9Lz0pol3TmqT98vMaift+/jyT3oLv55v5fjHorVyx3EzXEt7advIn1jXdzDNu9Ags/nEB1q5ZJbQG94+QNMZ7t0+H2X7dn5kzYo18qjzpTBw72kwPC+qCubNmCP0RQwYp2qOG+6S9ds0KTJwwxizLdlL90XVRJfpp+WKQh4ybOH6sB/CGleYfaodXYKQRb+bas6b9vG9cKsre09jY9EeQPXr0GDt37RHA5efnIy1tpw30VsBbKVC1WbP3qtjxQ6P3yVvlRl5JixOL5e2AVxRZB6VsfEyUGqigAMxKjMeKn5ahR7dQec3rAWz2HqSkpy3dV5yh69ryWeKaLFqNyVhZ+Q4/LV+KXj3CTTBpGpSS+vlT7qNHDEVCfKypXrWFFusOCe6ChDgXOFFYhnFjRg6VDTKqUVY6cTEuE/DcTwgO6vLP3HgioCkvC9/UijtAWBQXr3swb+MFscUTWgq86v706TPs2XsAGzduxubNW00sFxYWYcPGrSboTVVVcjR6aAC4U/CnYaqkSpOOpGO3pC5fk0tX0ATwRmYurjgwPcJDkJ11xXiPuEGg3bhxDWczTiEj4wwyMk634Woh35mWyxcWFpp91G229oe2d64JLl44Z2/HmVPIOHMaZ0mfz7qd1mfG+QqfOYWrVzNRVaUsZPn5j3Hp0gUPDU3Lx/1sxmncvXtb1KycB/ewZ/dOnDx5HJWV78G23rh+HWfPan6cwp3bt6VblZWVqi1nzqC8vFx11dpR3fl2uLeblcYEMICqeuB6bjGmLDwktna1iEzH3rO3Tdu4bvvZcxdsassmC+CLioolTas2ug5dlnfGkTd0KhswQ3tZ7gHfJseu5qO6Ua0nfPHPG/Ca/rdfzxXADx8ySFloWJizjT4nvghJg9w4d/Y0Vq5Yhsr3761NtD03W5wbc/V12LJ5I86fP4dHj3KxZvVKlJWW2co7gU/jQLsDnjukkdFbRK0QVwDDCYxmwuyHhU0Af+jwUfy6SVljqKf7AryOr66uQV1dndfGlIIQ1SfX8pNKfZI66ViWikGJqTh8selEI9uaA/zevbvVqzcoAEMG9ce/ExMwJ3EGvpo6GfdEgjWFLSfLlxPHiz9I5uXMjxqVBw/uiX181Mih4utCu/TuXekfRcsp5JsD7QZ4Tf5tLeTwhjZFagcwAj731dsmApKA11YYDWxNS0t42uPfvHmDV68KsT15B27fuQvt2qvzEvBfrz9vvlHEMiS7sGnYeiSryURjOW/Aa1qNjfVISUnCwH59DR2Wuqe6mt+ZBO7fuyM0P9YpjAtSeg3evvUHuIHDjZr375S/jW6bc/80DrQb4LU64A14AZ6L7r3NA16rLFbAk54G/LakZOklAc88zF9UVGTruS/Aa1WqLYDX7bfKbgKw8NUrPMzJAf1fKioqlAplX0zY2qHp2CLbGPiUsm2sotNna3fAi0oTs8nwbVe7n7S/07XgWjMqTWsS3hvwzO8L8NHLlEoTJq7GVGnSMCBhBw5duPWXJLygwkC+LxB6x3mH24Kqjynzd9JtS92fmsdfPLG2q90AT6JsMP9x0Up9fdICz6KVvjNq0WqVoUBbVJq2AL7WDQycmY6Q6F0Ii96LPrFpOJz5WE5J0Wxpr1WxoDmVxsqg1p4/dpAqKl7LYQcefuiMP8GKYWbV/f9YXurybbm3K+BZIYHFiz4srypq5CRTuIvSdjfmbbhomiV143470roO3xrgWd+j5+Xo5doqO640S249+hFmSePkz9OCAmRnX8G17KugWqMHh6dxsrOvykUHs4//NWLmjDixO9O+3x4/zXe2lYc66Gl54sQxZGVdEVeJ9qijvWlovr56+RL0MVLGbCU427suTa99AU+rnUW/pV49Y02GWE4odSNi01HqtfHUXhKedv/84vdYvesK+sVuw81HRT7VGN1x3puT8DyEoDZCApCZedEs8vXc2eLVFzV1sjJRGimWLpuDZhby+UDAc1MnQDa0rDzzmb0NkaRRVVmJhQvmIyzY2OAxNrus7gNtIPUZszRiycIFYhBYsmRBG3n3ac1rX8DrtlDcGH4uUxYeFH2+h4unl7bLiSS1ia/y2AG/1TRLkkRRYYksUj0SvggbNm/Hzn2HUfr6rbwtOKl4kSYvqi8vyt6ioLBUvW3saFSVGn+bAzzfUdOnTRFAxsdGyUZKQcEThAV1lYlwJfOSoSMpNwQNWH23VSIBxRBPulskPAHPHVP+PGnW0gYjrVHNPLsbGzEjLlqZUwMDMGRwP3FrHjSwH27fuqVKeQkkTcpaN59VmHXz0qOlw7qU993TVinvCVr65onUdcybM1vazCOHnlRv2u0X9g/gDVY9KypHytEsZNzMx/WHhbh67znOZt+Tgx66c3bA+7DDb9iEbUkpAupX5dXYk3EH32++iEkLDmPUvP2YsugIFiVdxpnrebJ20Pq6pt8SF5sHPHD50gUFnuAAPHr0EEsWL5Lt8ilfjsebigpwN5bH6lxR0wS827dvQ41xrJCbRj8tX4KkbVvEbv/9d98gPi5abOp6oBNnxiMsKBDLli4Gnarob790ySLQcYu/goJ8rFy+ROjwMAp/qTuS5Y0gTlkS4/lDFYbb+fTf/3ntKvEFImBZn1bLaqqrsWNHEhIT4pA4MwHpaSmoM1SzP36/gZXLl8ruKNW5r+fOwqzEBFy+eA5v3lTg57Urwcm/etUKcGdU/8rL/8Sv636W/s2Zk4jjx4+YAD/13xPS3vMZZ8TvfnZiAv49eyauX8sShCRv3wr657Dd40YNx4rlS/D0aYEm7Ze73wDP1hJ0WvJa7yYYeZDDsMOv37RRpLl146mwqBi/HT2FmzkvsTT1EvrG8nwrD5LsUmqSccSPJ6d46GPMvH3IuFng+YZNC9Kd7WsJ8PR+1I5Q3877Gj3Dg2UCXDh/FqWlpbJBRAkdztNAhv/K8mVLZJC41c84HpzoGR5ipgcHdQVPLJEz1OGZx5rOU1VjR4+QPQauFZgeEvQv0x9/6iTlCbl5w3rFXBMSbixa+B/J36dnN3yorTVT9AOBzY0zs84Q1W7t6nvgwD5JozeotU/dQ4MwftwoUeVYltcvP68Ssn/+WSobc4zr3T1MHeIIDEBaagpfWVixdLHkHzqov80HqXfPcHFd+HK8x9GMKiT9bv5hzmP69afZrO5VVVViRqQdvaLiDdyWz0JowGvT5KYt6pAAKb2tdYt3ZWRsquH+q470qQMfPA/r+ZQHn7mzS9/4xcnn8e6DfjUL7+0NMkItAZ5Zzpw5JQPGAaV/98Rxo0HVgVLz/PmzqHhdjsaGenGhZZ7RI4dJmgY842YkxMpGUr8+vYQWpbQV8N3DgsUXhl8dUPV0we0//pCFMcMEgT6AMq0FwH81TYF5yuQJ5mRQbxOlLh0+dBBhgV0wevgQ8QmilJU3QnBX2dQ7uF8BnnXymCAX7HwDMcwNuKysTCQmxAqoeT6A0mzVKuXmO3tGAhrqP0CfxhoyeIAN8KRBV2auJXSfcnMf4MmTx4iP/kri5s5JRE7Ofdvbw+egfWJku0t4q/TmCf09e/fbdlIJ7KSkZGScPS8bS96A37hpq+jhOS/KMWXhbyLRtduvN8A9Ydr7DZu/scm1bPs5UZ1a4k9rgOduLj+DwUHilXH6tEmu4MkTrPtlrSw+hw1VbrPDvhgoQLAC/uWLFwLw8eOUy21K8jYb4Kk6sBAPiet6/nviuAK8IfV4iJp5NOA30a/cymi4MXnSBJGi48eqU0QEuyeLG9oteVC/voiLjsJ0Y4LQfSH/cR60hOf5XbW760bPcOXfrw60uE1X36hpkwXQPLHENo8cOhgx0dMxSUvs4K4iGLSEHzV8iITLSkslP09bPcy5L33y6PAL4HY3mOqQyeh2fmh3wFvbR6YfO35SAE9PSC3F1X2rit+0xYwn2K/duosD53MREbdD3AT092o84LZLdcbzcIk6YLJXTj71jUnB3YIyy4BbW+V5bg3wzJmSsl0GqW+vboZeDPz++030CAsRCTlt6peYMFYNfBPAB3eRgSY6x5mA3ypg0SoNdX3+qAtr91m+PbKz1UEPAlIDfswINfl8qTTfGIs/nlQisOw/N2bPmiH9GBjZBzFR02XtER01HTyuWFJcbAJ+UP8IYzJ5AM/2kJmbfl0nNDTghw0eKOERQwfBFTUVpMc1TUJcjCz0NeBnJsRJeQG8TGLfgDcqtje9nUPtC3iPSDGbyVP4aTvTxR3gV8MtwA58NRGSktOQU1CCRUnn5bs0Sm2xfJxJTkwR2BZp7qXS8E1AlWb/uYet+sKzgW0BPJ23KMX6RfQSoLKLCxYofXnpEp4GasCypYskz7AhXhLekHQcSC3hd1DCu93gopV0uVBk+pHDv0mYh6TLyspMlYZ53lS8Bk86aR/zpoCHUV6ZI2lhunP7D5SWluCPP26irKwUK35aKvQnTxgrXpmskwJJ7ydoCe8L8Fy3EPAb16nDHArwgCtKHUThCSiueSSTG/JVBIYF8EEBSExIEDwoCa9ONlF9Yf55NPUGBuC7eXP8Lt3ZiPYFvAlz+8Pr16+RnJIqkpygt3pHEvz7fzuG+0+LMX3xEfFlb12F8Zby+8HNLS5cf92f3S6LVt0DE/B9CXgVu3K5OpUU2acXZsTHmIs8bwlPMyZ1fhaUhV9gAFKSk2wSfmBkb3w15Uvo01JrVq+QSvLy8kR/JxgolZnOBSTDGvBW+UI9Xy1K7TZ4rgHoD3/v3l3zKwQjh30hEp8Wp6ivpgrQNOB5Ykr6afkKgwl44/SSBvzRI4ekPVxwTpwwVrxK+SkPWp6si9bEhHih6ZHwAaZKs3jRD0KDk5nton+/P3+fBfDsQHV1NS5nXkXyjjSs37gFG7ck4cCh47j/6DFOXSvAF7NpeeEHluxgtqs0nkPa2gtT5+eHVTcdvI76llzWvTi5d+9erxivoBvyvcN+kX0xesRwE/D84BFPBBF8gwdEImnrFgyM6INxo0dJnitXMtE/ojcGRkYYC3Q3ol1TMSCiD3bv3gm4G8GjfD26hxnWni4YGNkXydu2oKGehlXixY3Fi35EaHCgAHX+vLlYtngh+kf0UZPGtI+rNjM/v3hAEyEXjfyODK8vBvaXwxXMxQMao6TdyvOTFp35380TAkePHpHPa/BbNWpiuzFk0ACpLzPzsuShmZWf4Jg1M17axzp5fpdvBfKCk6t/RF/x6SeNdT+vkc9zzJ/3tdAs/7NU+EIaeY8eCU1+KS2yby9ZDIcHB8qbTBL89OezAZ4MoEQqef0GOc/KcCu/FLsz7mDa4iNKheFn9KiPm9+OtAPf1NHNCaE+u8dJ0i8hFUev5out3ir1WuNZq4AnASFo/7ItB5qvbNrjaeOWH/M1eixDUlA2enQrmEG1TltLWZYLe9IhTSNZkTMy0eZdXVUlEpNSU/Jpks3cmYcSn2cHrDSZnWk8oCJ1Wqxliq69DboP9mpUHt0O3nm9fVuhFru6c7qQr34pNugc4D4DF+16T8BM8MPD5wO80fi6Rjf2nbmJwTOS0MOVrM6himTfbYLdDnqPVNfSnPo9P/fBb1Dyc9n5JW9FZxdIeTOc9XoxWPNRAKEDbbzrARayvuryoqOBofPrsL7reK9iJrCt+bzz2MLN9NGWx0egzfR9lP0rUd71MOwd91fofWzezwZ43TmOC/83j+J3tdhw4BoGJaYbp6PUZpIH1HYJT72ednY6hlF9iV91EpfN/xBBdV/X4WGGIX09EbanpvltyWagJSy1lYYmRtObZ7tex/61e3N1esd7h1mLjvO+W1vANJ1ujdfPLaXpOqx5vOlZ0zRN6721dGvev/r82QDvLWUV8CEbRGduPMaP2y9jzLcH0D06Bd2iU83P8/HgCC0v/RLSkLDyJFKO38Tj4veyMNVuBLrTLQFT5/mYe2t0dbq+f0wdn1qGdf+d9X9q+z9X+c8HeB890jOfcpjeItxeqahplKOAN/KKcS23EHcL/sSL8lrUuFUeb5A3Ietj1H1ENSnmRHQODvytgO8cLHZ62ZE44AC+I42G0xa/c8ABvN9Z7FTQkTjgAL4jjYbTFr9zwAG831nsVNCROOAAviONhtMWv3PAAbzfWexU0JE44AC+I42G0xa/c8ABvN9Z7FTQkTjgAL4jjYbTFr9zwAG831nsVNCROOAAviONhtMWv3PAAbzfWexU0JE44AC+I42G0xa/c8ABvN9Z7FTQkTjgAL4jjYbTFr9zwAG831nsVNCROOAAviONhtMWv3Pg/wHJ4+77g032QQAAAABJRU5ErkJggg==" alt="Yanbu Cement logo">
+      </div>
+      <div class="brand-text">
+        <h1>IT Ticketing System</h1>
+        <p>Yanbu Cement Company &middot; IT Support</p>
+      </div>
+    </div>
+    <div class="header-date" id="headerDate"></div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-link active" type="button" data-page="dashboardPage">Dashboard</button>
+    <button class="nav-link" type="button" data-page="administrationPage">Administration</button>
+    <button class="nav-link" type="button" data-page="activityPage">Activity Logs</button>
+    <span style="flex:1"></span>
+    <select id="langSelect" class="lang-select" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option></select>
+    <span id="signedInAs" style="color:#475569;font-size:.82rem;white-space:nowrap"></span>
+    <a class="nav-link" href="__APP_BASE_HTML__/login" id="menuLoginBtn">Log in</a>
+    <button class="nav-link hidden" type="button" id="logoutBtn">Log out</button>
+  </nav>
+
+  <section class="auth-screen hidden" id="authScreen" role="dialog" aria-modal="true" aria-label="Account access">
+    <div class="auth-card">
+      <div class="auth-head"><div style="display:flex;justify-content:space-between;align-items:center"><h1>IT Ticketing System</h1><button type="button" id="authCloseBtn" aria-label="Close" style="background:transparent;border:0;color:white;font-size:1.5rem;cursor:pointer">×</button></div><p>Yanbu Cement Company · Employee Portal</p></div>
+      <div class="auth-body">
+                <form id="loginForm">
+          <div class="field"><label id="loginLabel" for="loginEmail">Username</label><input id="loginEmail" type="text" required autocomplete="username" placeholder="E2817"></div>
+          <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+          <button class="btn btn-primary" type="submit">Log in</button>
+        </form>
+        <div class="auth-hint">Your account is securely stored on the IT Ticketing System server.</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="dashboardPage" class="page-view active">
+    <!-- Summary cards -->
+    <section class="stats">
+      <div class="stat"><div class="label">Open</div><div class="value" id="statOpen">0</div></div>
+      <div class="stat in-progress"><div class="label">In progress</div><div class="value" id="statProgress">0</div></div>
+      <div class="stat resolved"><div class="label">Resolved</div><div class="value" id="statResolved">0</div></div>
+      <div class="stat critical"><div class="label">Critical (active)</div><div class="value" id="statCritical">0</div></div>
+    </section>
+
+    <div class="columns">
+      <!-- New ticket -->
+      <section class="card" id="createTicketColumn">
+        <div class="card-header"><h2>Submit a new ticket</h2></div>
+        <div class="card-body">
+          <form id="ticketForm" novalidate>
+            <div class="field">
+                <label for="userId">User ID</label>
+                <input type="text" id="userId" maxlength="20" required readonly pattern="[A-Za-z0-9\-]{3,20}"
+                       title="3 to 20 letters, numbers or hyphens" placeholder="e.g. EMP-1024">
+              </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" required readonly>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="department">Department</label>
+                <select id="department" required disabled>
+                  <option value="">Select department</option>
+                  <option value="IT">IT</option>
+                  <option value="HR">HR</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priority">Priority</label>
+                <select id="priority" required>
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" maxlength="120" required>
+            </div>
+
+            <div class="field">
+              <label for="description">Description</label>
+              <textarea id="description" rows="5" maxlength="2000" required placeholder="Describe the issue, including any error messages and when it started."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field"><label for="ticketType">Request type</label><select id="ticketType"><option value="Incident">Incident</option><option value="Service Request">Service Request</option><option value="Access Request">Access Request</option><option value="Change Request">Change Request</option></select></div>
+              <div class="field"><label for="category">Category</label><select id="category"><option value="Hardware">Hardware</option><option value="Software">Software</option><option value="Network">Network</option><option value="ERP / Oracle">ERP / Oracle</option><option value="Account &amp; Access">Account & Access</option><option value="Email">Email</option><option value="Printer">Printer</option><option value="Other">Other</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit ticket</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Queue -->
+      <section class="card" id="ticketQueueColumn">
+        <div class="card-header">
+          <h2>Ticket queue</h2>
+          <div class="toolbar">
+            <button class="btn btn-primary btn-export" id="exportBtn" type="button">Export Excel</button>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="open">Open</option>
+              <option value="in-progress">In progress</option>
+              <option value="pending">Pending</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="ticketList"></div>
+        </div>
+      </section>
+    </div>
+    </section>
+
+    <!-- Administration page -->
+    <section class="page-view" id="administrationPage">
+    <section class="card" id="adminSection">
+      <div class="card-header">
+        <h2>Administration</h2>
+        <button class="btn btn-secondary btn-sm hidden" id="lockBtn" type="button">Lock panel</button>
+      </div>
+      <div class="card-body">
+        <div id="adminLogin" class="admin-login">
+          <div class="field">
+            <label for="adminPassword">Admin password</label>
+            <input type="password" id="adminPassword" placeholder="Enter admin password">
+          </div>
+          <button class="btn btn-primary" id="unlockBtn" type="button" style="width:auto;">Unlock</button>
+        </div>
+        <div id="adminPanel" class="hidden">
+          <div class="itsm-tools">
+            <div class="tool-card"><strong id="kpiUnassigned">0</strong><span>Unassigned tickets</span></div>
+            <div class="tool-card"><strong id="kpiOverdue">0</strong><span>Overdue SLA (demo target)</span></div>
+            <div class="tool-card"><strong id="kpiAssigned">0</strong><span>Assigned / active</span></div>
+            <div class="tool-card"><strong id="kpiResolved">0</strong><span>Resolved tickets</span></div>
+          </div>
+          <div class="card" style="margin-top:16px"><div class="card-header"><h2>Tickets</h2><span class="pill" id="adminTicketCount">0</span></div><div class="card-body">
+          <div class="admin-toolbar">
+            <input id="adminSearch" type="search" placeholder="Search ID, subject, requester..." aria-label="Search tickets">
+            <select id="adminAssigneeFilter"><option value="all">All assignees</option><option value="unassigned">Unassigned</option></select>
+            <select id="adminGroupFilter" class="hidden"><option value="all">All support groups</option></select>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Ticket / Category</th><th>Requester</th><th id="thAssign">Assign to</th><th id="thGroup">Group</th><th>Priority</th><th>Status</th><th>Comment</th><th>Actions</th></tr></thead>
+              <tbody id="adminRows"></tbody>
+            </table>
+          </div>
+          </div></div>
+          <div class="section-grid" style="margin-top:16px;">
+            <div class="card" id="teamDirectoryCard"><div class="card-header"><h2>Support team directory</h2></div><div class="card-body">
+              <form id="addEmployeeForm" autocomplete="off">
+                <div class="form-row">
+                  <div class="field"><label for="empName">Full name</label><input id="empName" required maxlength="100"></div>
+                  <div class="field"><label for="empUserId">Employee ID</label><input id="empUserId" required maxlength="30"></div>
+                </div>
+                <div class="form-row">
+                  <div class="field"><label for="empDepartment">Department</label><select id="empDepartment" required><option value="">Select department</option><option value="IT">IT</option><option value="HR">HR</option><option value="Finance">Finance</option><option value="Operations">Operations</option><option value="Other">Other</option></select></div>
+                  <div class="field"><label for="empRole">Role</label><select id="empRole" required><option value="admin">Admin</option><option value="employee" selected>Employee</option><option value="support">IT Support</option><option value="developer">Developer</option><option value="consultant">Consultant</option></select></div>
+                </div>
+                <div class="field"><label for="empEmail">Email</label><input id="empEmail" type="email" required maxlength="190"></div>
+                <div class="field"><label for="empPassword">Initial password (minimum 8 characters)</label><input id="empPassword" type="password" minlength="8" required autocomplete="new-password"></div>
+                <button class="btn btn-secondary" type="submit">Create employee account</button>
+              </form>
+              <div id="agentDirectory" style="margin-top:12px"></div>
+            </div></div>
+            <div class="card"><div class="card-header"><h2>Knowledge base</h2><span class="pill">Starter articles</span></div><div class="card-body" id="knowledgeBase">
+              <div class="kb-item"><strong>Network connection issue</strong><div>Check cable / Wi-Fi, confirm device IP, then raise a ticket with location and error details.</div></div>
+              <div class="kb-item"><strong>Password or account access</strong><div>Include employee ID, application name and required access. Never include your password.</div></div>
+              <div class="kb-item"><strong>Printer issue</strong><div>Provide printer name, location, error message and whether other users are affected.</div></div>
+              <div class="kb-item"><strong>Oracle Fusion issue</strong><div>Include module, page, transaction reference and a screenshot with sensitive data hidden.</div></div>
+            </div></div>
+          </div>
+          <div class="card hidden" id="userManagementCard" style="margin-top:16px"><div class="card-header"><h2>User management</h2><span class="pill">Admin only</span></div><div class="card-body"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>User ID</th><th>Email</th><th>Department</th><th>Role</th><th>Action</th></tr></thead><tbody id="userManagementRows"></tbody></table></div></div></div>
+        </div>
+      </div>
+    </section>
+    </section>
+    <!-- Activity logs page -->
+    <section class="page-view" id="activityPage">
+    <section class="card">
+      <div class="card-header">
+        <h2>Activity log</h2>
+        <div class="toolbar"><button class="btn btn-primary btn-export" id="activityExportBtn" type="button">Export Excel</button><input id="activitySearch" type="search" placeholder="Search by ticket number..." aria-label="Search by ticket number" style="min-width:240px"><span style="font-size:0.82rem;color:var(--muted);">Full activity history.</span></div>
+      </div>
+      <div class="card-body">
+        <div class="activity-tiles" id="activityTiles"></div>
+        <div class="activity-toolbar">
+          <select id="activityActionFilter"></select>
+          <span class="activity-count" id="activityCount"></span>
+        </div>
+        <div class="admin-table-wrap activity-scroll">
+          <table class="admin-table activity-table">
+            <thead><tr><th class="col-date">Date</th><th class="col-ticket">Ticket</th><th class="col-action">Action</th><th class="col-details">Details</th><th class="col-by">By</th></tr></thead>
+            <tbody id="activityRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="year"></span> Yanbu Cement Company &middot; Internal use only</footer>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    let currentUser = null, tickets = [], activity = [], supportUsers = [], groups = [], allUsers = [], editingId = null, adminMode = false;
+    const BASE = window.APP_BASE || '';
+    const APP_PATH = (location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : location.pathname).replace(/\/+$/,'') || '/';
+    let isAuthPage = APP_PATH === '/login' || APP_PATH === '/register';
+const AR = {
+  "IT Ticketing System | Yanbu Cement": "نظام تذاكر تقنية المعلومات | أسمنت ينبع",
+  "IT Ticketing System": "نظام تذاكر تقنية المعلومات",
+  "Yanbu Cement Company · IT Support": "شركة أسمنت ينبع · دعم تقنية المعلومات",
+  "Yanbu Cement Company · Employee Portal": "شركة أسمنت ينبع · بوابة الموظفين",
+  "Yanbu Cement Company · Internal use only": "شركة أسمنت ينبع · للاستخدام الداخلي فقط",
+  "Dashboard": "لوحة التحكم",
+  "Administration": "الإدارة",
+  "Activity Logs": "سجل النشاط",
+  "Log in": "تسجيل الدخول",
+  "Register": "إنشاء حساب",
+  "Log out": "تسجيل الخروج",
+  "Company email": "البريد الإلكتروني للشركة",
+  "Username": "اسم المستخدم",
+  "Password": "كلمة المرور",
+  "Password (minimum 8 characters)": "كلمة المرور (8 أحرف على الأقل)",
+  "Create account": "إنشاء الحساب",
+  "Full name": "الاسم الكامل",
+  "Employee ID": "الرقم الوظيفي",
+  "Department": "القسم",
+  "Select": "اختر",
+  "Select department": "اختر القسم",
+  "Your account is securely stored on the IT Ticketing System server.": "يتم حفظ حسابك بشكل آمن على خادم نظام تذاكر تقنية المعلومات.",
+  "HR": "الموارد البشرية",
+  "Finance": "المالية",
+  "Operations": "العمليات",
+  "Other": "أخرى",
+  "Submit a new ticket": "تقديم تذكرة جديدة",
+  "User ID": "رقم المستخدم",
+  "Email": "البريد الإلكتروني",
+  "Priority": "الأولوية",
+  "Subject": "الموضوع",
+  "Description": "الوصف",
+  "Request type": "نوع الطلب",
+  "Category": "الفئة",
+  "Submit ticket": "إرسال التذكرة",
+  "Save changes": "حفظ التغييرات",
+  "e.g. EMP-1024": "مثال: EMP-1024",
+  "Describe the issue, including any error messages and when it started.": "صف المشكلة، بما في ذلك أي رسائل خطأ ومتى بدأت.",
+  "Low": "منخفضة",
+  "Medium": "متوسطة",
+  "High": "عالية",
+  "Critical": "حرجة",
+  "Incident": "حادثة",
+  "Service Request": "طلب خدمة",
+  "Access Request": "طلب صلاحية وصول",
+  "Change Request": "طلب تغيير",
+  "Hardware": "أجهزة",
+  "Software": "برمجيات",
+  "Network": "الشبكة",
+  "ERP / Oracle": "ERP / Oracle",
+  "Account & Access": "الحسابات والصلاحيات",
+  "Printer": "الطابعات",
+  "Ticket queue": "قائمة التذاكر",
+  "Export CSV": "تصدير CSV",
+  "Assign": "إسناد",
+  "Myself": "نفسي",
+  "Export Excel": "تصدير Excel",
+  "All statuses": "جميع الحالات",
+  "Open": "مفتوحة",
+  "In progress": "قيد التنفيذ",
+  "Pending": "معلقة",
+  "Resolved": "تم الحل",
+  "Closed": "مغلقة",
+  "Critical (active)": "حرجة (نشطة)",
+  "Submitted": "أُرسلت في",
+  "Type:": "النوع:",
+  "Category:": "الفئة:",
+  "Assigned:": "المسؤول:",
+  "Unassigned": "غير مسندة",
+  "Edit": "تعديل",
+  "Close ticket": "إغلاق التذكرة",
+  "No tickets found.": "لا توجد تذاكر.",
+  "No tickets.": "لا توجد تذاكر حالياً.",
+  "No activity recorded yet.": "لا يوجد نشاط مسجل بعد.",
+  "Save": "حفظ",
+  "Comment": "تعليق",
+  "All actions": "كل الإجراءات",
+  "Records": "سجل",
+  "Tickets": "التذاكر",
+  "Created": "تم الإنشاء",
+  "Updated": "تم التحديث",
+  "IT update": "تحديث الدعم الفني",
+  "System": "النظام",
+  "Ticket details updated": "تم تحديث تفاصيل التذكرة",
+  "Requester closed the ticket": "أغلق مقدم الطلب التذكرة",
+  "Lock panel": "قفل اللوحة",
+  "Unlock": "فتح",
+  "Admin password": "كلمة مرور المدير",
+  "Enter admin password": "أدخل كلمة مرور المدير",
+  "Unassigned tickets": "تذاكر غير مسندة",
+  "Overdue SLA (demo target)": "تجاوزت مدة اتفاقية الخدمة (هدف تجريبي)",
+  "Assigned / active": "مسندة / نشطة",
+  "Resolved tickets": "تذاكر تم حلها",
+  "Search ID, subject, requester...": "ابحث بالرقم أو الموضوع أو مقدم الطلب...",
+  "All assignees": "جميع المسؤولين",
+  "All support groups": "جميع مجموعات الدعم",
+  "Ticket / Category": "التذكرة / الفئة",
+  "Requester": "مقدم الطلب",
+  "Assign to": "إسناد إلى",
+  "Group": "المجموعة",
+  "Status": "الحالة",
+  "Actions": "الإجراءات",
+  "Support team directory": "دليل فريق الدعم",
+  "Add employee (name)": "إضافة موظف (الاسم)",
+  "e.g. Ahmed Alharbi": "مثال: أحمد الحربي",
+  "Support group": "مجموعة الدعم",
+  "Consultants": "المستشارون",
+  "ERP / Applications": "ERP / التطبيقات",
+  "Cybersecurity/Network": "الأمن السيبراني / الشبكات",
+  "Developer": "مطوّر",
+  "Consultant": "مستشار",
+  "Add employee": "إضافة موظف",
+  "No IT support accounts yet.": "لا توجد حسابات دعم فني بعد.",
+  "Knowledge base": "قاعدة المعرفة",
+  "Starter articles": "مقالات تمهيدية",
+  "Network connection issue": "مشكلة في اتصال الشبكة",
+  "Check cable / Wi-Fi, confirm device IP, then raise a ticket with location and error details.": "تحقق من الكابل أو الواي فاي، وتأكد من عنوان IP للجهاز، ثم افتح تذكرة تتضمن الموقع وتفاصيل الخطأ.",
+  "Password or account access": "كلمة المرور أو الوصول إلى الحساب",
+  "Include employee ID, application name and required access. Never include your password.": "اذكر الرقم الوظيفي واسم التطبيق والصلاحية المطلوبة. لا تُدرج كلمة المرور الخاصة بك أبداً.",
+  "Printer issue": "مشكلة في الطابعة",
+  "Provide printer name, location, error message and whether other users are affected.": "اذكر اسم الطابعة وموقعها ورسالة الخطأ، وهل يتأثر مستخدمون آخرون.",
+  "Oracle Fusion issue": "مشكلة في Oracle Fusion",
+  "Include module, page, transaction reference and a screenshot with sensitive data hidden.": "اذكر الوحدة والصفحة ومرجع العملية، ولقطة شاشة مع إخفاء البيانات الحساسة.",
+  "Admin only": "للمدير فقط",
+  "Admin only.": "للمدير فقط.",
+  "User management": "إدارة المستخدمين",
+  "Name": "الاسم",
+  "Role": "الدور",
+  "Action": "الإجراء",
+  "Activity log": "سجل الأنشطة",
+  "Date": "التاريخ",
+  "Ticket": "التذكرة",
+  "Details": "التفاصيل",
+  "By": "بواسطة",
+  "Welcome back.": "مرحباً بعودتك.",
+  "Account created successfully.": "تم إنشاء الحساب بنجاح.",
+  "Ticket saved successfully.": "تم حفظ التذكرة بنجاح.",
+  "Ticket closed.": "تم إغلاق التذكرة.",
+  "Ticket updated.": "تم تحديث التذكرة.",
+  "User role updated.": "تم تحديث دور المستخدم.",
+  "Administration remains available to your IT role.": "تبقى الإدارة متاحة لدورك في تقنية المعلومات.",
+  "Cannot connect to the server. Make sure Apache and MySQL are running in AMPPS and check .env.": "تعذر الاتصال بالخادم. تأكد من تشغيل Apache و MySQL في AMPPS وتحقق من ملف .env.",
+  "Invalid email or password.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "Complete all fields. Password must be at least 8 characters.": "أكمل جميع الحقول. يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+  "Email or Employee ID is already registered.": "البريد الإلكتروني أو الرقم الوظيفي مسجّل مسبقاً.",
+  "Subject and description are required.": "الموضوع والوصف مطلوبان.",
+  "Please log in first.": "يرجى تسجيل الدخول أولاً.",
+  "Ticket not found.": "التذكرة غير موجودة.",
+  "You can only edit your own tickets.": "يمكنك تعديل تذاكرك فقط.",
+  "Resolved or closed tickets cannot be edited.": "لا يمكن تعديل التذاكر المحلولة أو المغلقة.",
+  "Only IT Support can change ticket status.": "فريق الدعم الفني فقط يمكنه تغيير حالة التذكرة.",
+  "Administrator permission required.": "صلاحية المدير مطلوبة.",
+  "IT Support or Admin permission required.": "صلاحية الدعم الفني أو المدير مطلوبة.",
+  "Search by ticket number...": "ابحث برقم التذكرة...",
+  "Full activity history.": "سجل النشاط الكامل.",
+  "Initial password (minimum 8 characters)": "كلمة المرور الأولية (8 أحرف على الأقل)",
+  "Create employee account": "إنشاء حساب موظف",
+  "Employee account created.": "تم إنشاء حساب الموظف.",
+  "Invalid role.": "دور غير صالح.",
+  "One of the fields is too long.": "أحد الحقول طويل جداً.",
+  "Employee": "موظف",
+  "IT Support": "الدعم الفني",
+  "Admin": "المدير",
+  "Only the Administrator can assign tickets.": "المدير فقط يمكنه إسناد التذاكر.",
+  "Change password": "تغيير كلمة المرور",
+  "Current password": "كلمة المرور الحالية",
+  "New password (minimum 8 characters)": "كلمة المرور الجديدة (8 أحرف على الأقل)",
+  "Confirm new password": "تأكيد كلمة المرور الجديدة",
+  "Save password": "حفظ كلمة المرور",
+  "Cancel": "إلغاء",
+  "Enter your current password, then choose a new one.": "أدخل كلمة المرور الحالية ثم اختر كلمة مرور جديدة.",
+  "Your password was reset by an administrator. Choose a new password to continue.": "أعاد المدير تعيين كلمة المرور. اختر كلمة مرور جديدة للمتابعة.",
+  "Password changed successfully.": "تم تغيير كلمة المرور بنجاح.",
+  "Passwords do not match.": "كلمتا المرور غير متطابقتين.",
+  "The current password is incorrect.": "كلمة المرور الحالية غير صحيحة.",
+  "The new password must be different from the current password.": "يجب أن تختلف كلمة المرور الجديدة عن الحالية.",
+  "Password must be at least 8 characters.": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+  "You must change your password before continuing.": "يجب تغيير كلمة المرور قبل المتابعة.",
+  "Reset password": "إعادة تعيين كلمة المرور",
+  "Reset this user's password? A temporary password will be generated.": "هل تريد إعادة تعيين كلمة مرور هذا المستخدم؟ سيتم إنشاء كلمة مؤقتة.",
+  "Temporary password": "كلمة المرور المؤقتة",
+  "Give this password to the user. It is shown only once. The user must change it at the next log in.": "أعطِ هذه الكلمة للمستخدم. تظهر مرة واحدة فقط، وعليه تغييرها عند تسجيل الدخول التالي.",
+  "User not found.": "المستخدم غير موجود.",
+  "Forgot password?": "نسيت كلمة المرور؟",
+  "Enter your company email. IT Support will reset your password and give you a temporary password.": "أدخل بريدك الإلكتروني للشركة. سيعيد الدعم الفني تعيين كلمة المرور ويعطيك كلمة مؤقتة.",
+  "Send request to IT Support": "إرسال طلب إلى الدعم الفني",
+  "Back to log in": "العودة لتسجيل الدخول",
+  "If this account exists, IT Support has been notified. Please contact IT Support to get a temporary password.": "إذا كان الحساب موجوداً، تم إبلاغ الدعم الفني. يرجى التواصل معهم للحصول على كلمة مرور مؤقتة.",
+  "Reset requested": "طلب إعادة تعيين",
+  "Request sent.": "تم إرسال الطلب."
+};
+    let lang = (() => { try { return localStorage.getItem('itsm_lang') === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; } })();
+    const REV = new Map(Object.entries(AR).map(([en, ar]) => [ar, en]));
+    const tr = s => (lang === 'ar' && Object.prototype.hasOwnProperty.call(AR, s)) ? AR[s] : s;
+    const LOCALE = () => lang === 'ar' ? 'ar' : undefined;
+    const ROLE_LABEL = {employee:'Employee', support:'IT Support', admin:'Admin', developer:'Developer', consultant:'Consultant'};
+    const STAFF_ROLES = ['support','admin','developer','consultant'];
+    const labels = {open:'Open','in-progress':'In progress',pending:'Pending',resolved:'Resolved',closed:'Closed'};
+    const priorities = {low:'Low',medium:'Medium',high:'High',critical:'Critical'};
+    const esc = v => { const d=document.createElement('div'); d.textContent=v==null?'':String(v); return d.innerHTML; };
+    const date = v => v ? new Date(v).toLocaleString(LOCALE()) : '-';
+    async function api(url, options={}) {
+      const res = await fetch(BASE+'/api'+url,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});
+      const data = await res.json().catch(()=>({}));
+      if(!res.ok) throw new Error(data.error||`Request failed (HTTP ${res.status}). Check that Apache and MySQL are running and that .env is correct.`); return data;
+    }
+    function notify(msg,type='info') { const n=document.createElement('div');n.className='toast '+type;n.textContent=tr(msg);document.body.appendChild(n);setTimeout(()=>n.remove(),2800); }
+    function authOpen(){$('authScreen').classList.remove('hidden');setAuthTab();}
+    function authClose(){ if(!currentUser) return; $('authScreen').classList.add('hidden'); leaveAuthPage(); }
+    function leaveAuthPage(){ if(isAuthPage){ isAuthPage=false; history.replaceState(null,'',BASE+'/'); } document.body.classList.remove('auth-page'); }
+    function guestStart(){ updateMenu(); if(!isAuthPage){ isAuthPage=true; history.replaceState(null,'',BASE+'/login'); } document.body.classList.add('auth-page'); $('authCloseBtn').classList.add('hidden'); authOpen(); }
+    function setAuthTab(){ $('loginForm').classList.remove('hidden'); if(isAuthPage) history.replaceState(null,'',BASE+'/login'); }
+    function updateMenu(){
+      const signed=!!currentUser;
+      $('menuLoginBtn').classList.toggle('hidden',signed);$('logoutBtn').classList.toggle('hidden',!signed);
+      $('signedInAs').innerHTML=signed?`<span style="color:#dc2626;font-weight:600">${esc(currentUser.name)}</span> <span style="color:#64748b">· ${esc(tr(ROLE_LABEL[currentUser.role]||currentUser.role))}</span>`:'';
+      document.querySelector('[data-page="administrationPage"]').classList.toggle('hidden',signed&&!STAFF_ROLES.includes(currentUser.role));
+    }
+    async function loadAll(){
+      const t=await api('/tickets'); tickets=t.tickets||[];
+      const a=await api('/activity'); activity=a.activity||[];
+      if(STAFF_ROLES.includes(currentUser.role)){
+        const u=await api('/users/support');supportUsers=u.users||[];
+        const g=await api('/groups');groups=g.groups||[];
+        if(currentUser.role==='admin'){const all=await api('/users');allUsers=all.users||[];}
+      }
+      render();
+    }
+    function renderStats(){
+      const count=s=>tickets.filter(t=>t.status===s).length;
+      $('statOpen').textContent=count('open');$('statProgress').textContent=count('in-progress');$('statResolved').textContent=count('resolved');
+      $('statCritical').textContent=tickets.filter(t=>t.priority==='critical'&&!['closed','resolved'].includes(t.status)).length;
+    }
+    function badge(t){return `<span class="badge status-${esc(t.status)}">${esc(tr(labels[t.status]||t.status))}</span> <span class="badge priority-${esc(t.priority)}">${esc(tr(priorities[t.priority]||t.priority))}</span>`;}
+    function renderTickets(){
+      const filter=$('statusFilter').value;
+      const rows=tickets.filter(t=>filter==='all'||t.status===filter);
+      $('ticketList').innerHTML=rows.length?rows.map(t=>`<article class="ticket ${esc(t.priority)} ${t.status==='closed'?'closed':''}">
+        <div class="ticket-top"><h3 class="ticket-subject">${esc(t.subject)} <span class="ticket-id">#${esc(t.ticketNumber)}</span></h3><div class="badges">${badge(t)}</div></div>
+        <div class="ticket-meta">${esc(t.name)} (ID: ${esc(t.userId)}) · ${esc(t.department)} · ${esc(t.email)}</div>
+        <p class="ticket-desc">${esc(t.description)}</p><div class="ticket-extra"><b>${esc(tr('Type:'))}</b> ${esc(tr(t.type))} &nbsp; <b>${esc(tr('Category:'))}</b> ${esc(tr(t.category))} &nbsp; <b>${esc(tr('Assigned:'))}</b> ${esc(t.assignee||tr('Unassigned'))} ${t.assignmentGroup&&currentUser.role!=='support'?'· '+esc(t.assignmentGroup):''}</div>
+        ${adminMode&&t.status!=='closed'?`<div class="assign-row"><label>${esc(tr('Assign to'))}</label><select data-assign-select="${t.id}"><option value="">${esc(tr('Unassigned'))}</option><option value="${currentUser.id}" ${String(t.assigneeId)===String(currentUser.id)?'selected':''}>${esc(tr('Myself'))} (${esc(currentUser.name)})</option>${supportUsers.filter(u=>String(u.id)!==String(currentUser.id)).map(u=>`<option value="${u.id}" ${String(t.assigneeId)===String(u.id)?'selected':''}>${esc(u.name)} · ${esc(tr(ROLE_LABEL[u.role]||u.role))}</option>`).join('')}</select><button class="btn btn-secondary btn-sm" data-assign-btn="${t.id}" type="button">${esc(tr('Assign'))}</button></div>`:''}
+        <div class="ticket-foot"><small>${esc(tr('Submitted'))} ${esc(date(t.createdAt))}</small><div class="inline-actions">${(t.ownerId===currentUser.id&&!['closed','resolved'].includes(t.status))?`<button class="btn btn-secondary btn-sm" data-edit="${t.id}">${esc(tr('Edit'))}</button><button class="btn btn-secondary btn-sm" data-close="${t.id}">${esc(tr('Close ticket'))}</button>`:''}</div></div></article>`).join(''):`<div class="empty">${tr('No tickets found.')}</div>`;
+      renderStats();
+    }
+    const ACT_CLASS = {'Created':'act-created','Updated':'act-updated','IT update':'act-it','Comment':'act-comment','Closed':'act-closed'};
+    // Activity rows matching both the ticket-number search and the action filter (used by the table and the export)
+    function activityFiltered(){
+      const q=($('activitySearch').value||'').trim().toLowerCase();
+      const act=$('activityActionFilter').value||'all';
+      return activity.filter(a=>(!q||String(a.ticketId||'').toLowerCase().includes(q)) && (act==='all'||a.action===act));
+    }
+    function renderActivity(){
+      const actFilter=$('activityActionFilter');
+      const prev=actFilter.value||'all';
+      const kinds=[...new Set(activity.map(a=>a.action).filter(Boolean))];
+      actFilter.innerHTML=`<option value="all">${esc(tr('All actions'))}</option>`+kinds.map(k=>`<option value="${esc(k)}">${esc(tr(k))}</option>`).join('');
+      actFilter.value=(prev==='all'||kinds.includes(prev))?prev:'all';
+      const ACT_COLOR={'Created':'#16a34a','Updated':'#2563eb','IT update':'#d97706','Comment':'#7c3aed','Closed':'#64748b'};
+      const counts={}; activity.forEach(a=>{counts[a.action]=(counts[a.action]||0)+1;});
+      const tile=(key,label,n,color)=>`<button type="button" class="act-tile${actFilter.value===key?' active':''}" style="--tile:${color}" data-act-filter="${esc(key)}"><strong>${n}</strong><span>${esc(label)}</span></button>`;
+      $('activityTiles').innerHTML=tile('all',tr('All actions'),activity.length,'#0d2b55')+kinds.map(k=>tile(k,tr(k),counts[k]||0,ACT_COLOR[k]||'#475569')).join('');
+      const rows=activityFiltered();
+      $('activityCount').textContent=`${rows.length} ${tr('Records')}`;
+      $('activityRows').innerHTML=rows.length?rows.map(a=>{
+        const d=a.at?new Date(a.at):null;
+        const day=d?d.toLocaleDateString(LOCALE()):'-';
+        const time=d?d.toLocaleTimeString(LOCALE(),{hour:'2-digit',minute:'2-digit'}):'';
+        const details=tr(a.details||'').replace(/; /g,'\n');
+        return `<tr><td class="col-date"><div>${esc(day)}</div><small>${esc(time)}</small></td><td class="col-ticket"><div class="ticket-no">${esc(a.ticketId||'-')}</div><div class="ticket-subject">${esc(a.subject||'')}</div></td><td class="col-action"><span class="act-badge ${ACT_CLASS[a.action]||'act-other'}">${esc(tr(a.action))}</span></td><td class="col-details"><div class="details">${esc(details)}</div></td><td class="col-by">${esc(a.byName||tr('System'))}</td></tr>`;
+      }).join(''):`<tr><td colspan="5" class="empty">${tr('No activity recorded yet.')}</td></tr>`;
+    }
+    function renderAdmin(){
+      if(!currentUser || !STAFF_ROLES.includes(currentUser.role))return;
+      const canAssign=currentUser.role==='admin';
+      $('thGroup').classList.toggle('hidden',!canAssign);
+      $('adminGroupFilter').classList.toggle('hidden',!canAssign);
+      $('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');$('lockBtn').classList.remove('hidden');
+      $('kpiUnassigned').textContent=tickets.filter(t=>!t.assigneeId&&!['resolved','closed'].includes(t.status)).length;
+      $('kpiOverdue').textContent=tickets.filter(t=>t.slaDue&&new Date(t.slaDue)<new Date()&&!['resolved','closed'].includes(t.status)).length;
+      $('kpiAssigned').textContent=tickets.filter(t=>t.assigneeId&&!['resolved','closed'].includes(t.status)).length;
+      $('kpiResolved').textContent=tickets.filter(t=>['resolved','closed'].includes(t.status)).length;
+      const search=($('adminSearch').value||'').toLowerCase();
+      const filtered=tickets.filter(t=>`${t.ticketNumber} ${t.subject} ${t.name}`.toLowerCase().includes(search) && !(currentUser.role!=='admin' && t.assigneeId && String(t.assigneeId)!==String(currentUser.id)));
+      $('adminRows').innerHTML=filtered.map(t=>`<tr><td><b>${esc(t.ticketNumber)}</b><div>${esc(t.subject)}</div><small>${esc(t.category)}</small></td><td>${esc(t.name)}</td>
+      <td><select data-assignee="${t.id}" ${canAssign?'':'disabled title="'+esc(tr('Only the Administrator can assign tickets.'))+'"'}><option value="">${tr('Unassigned')}</option>${supportUsers.map(u=>`<option value="${u.id}" ${String(t.assigneeId)===String(u.id)?'selected':''}>${esc(u.name)}</option>`).join('')}</select></td>
+      <td class="${canAssign?'':'hidden'}"><select data-group="${t.id}" ${canAssign?'':'disabled'}>${groups.map(g=>`<option ${t.assignmentGroup===g.name?'selected':''}>${esc(g.name)}</option>`).join('')}</select></td>
+      <td><select data-priority="${t.id}">${Object.entries(priorities).map(([k,v])=>`<option value="${k}" ${t.priority===k?'selected':''}>${tr(v)}</option>`).join('')}</select></td>
+      <td><select data-status="${t.id}">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${t.status===k?'selected':''}>${tr(v)}</option>`).join('')}</select></td>
+      <td><textarea data-comment="${t.id}" class="admin-comment" rows="1" maxlength="500" placeholder="${esc(tr('Comment'))}"></textarea></td>
+      <td><button class="btn btn-secondary btn-sm" data-save-admin="${t.id}">${tr('Save')}</button></td></tr>`).join('')||`<tr><td colspan="8" class="empty">${tr('No tickets.')}</td></tr>`;
+      $('adminTicketCount').textContent=filtered.length;
+      $('teamDirectoryCard').classList.toggle('hidden',currentUser.role!=='admin');
+      $('agentDirectory').innerHTML=supportUsers.map(u=>`<div class="kb-item">${esc(u.name)} <span class="pill">${esc(tr(ROLE_LABEL[u.role]||u.role))}</span></div>`).join('')||tr('No IT support accounts yet.');
+      const um=$('userManagementRows'); if(um) um.innerHTML=currentUser.role==='admin'?allUsers.map(userRowHtml).join(''):`<tr><td colspan="6">${tr('Admin only.')}</td></tr>`;
+      const uc=$('userManagementCard'); if(uc) uc.classList.toggle('hidden',currentUser.role!=='admin');
+    }
+    function render(){renderTickets();renderActivity();renderAdmin();}
+    function setHeaderDate(){ $('headerDate').textContent=new Date().toLocaleDateString(LOCALE(),{weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+    // Translate the static HTML text and placeholders. Dynamic lists are rebuilt by render().
+    function localizeStatic(){
+      const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+      for(const n of nodes){
+        const core=n.nodeValue.trim();
+        const el=n.parentElement;
+        if(!core||!el||el.closest('script,style,#ticketList,#adminRows,#activityRows,#agentDirectory,#userManagementRows')) continue;
+        const out=tr(REV.get(core)||core);
+        if(out!==core) n.nodeValue=n.nodeValue.replace(core,out);
+      }
+      document.querySelectorAll('[placeholder]').forEach(el=>{ el.placeholder=tr(REV.get(el.placeholder)||el.placeholder); });
+      document.title=tr(REV.get(document.title)||document.title);
+    }
+    function setLang(next){
+      lang=next==='ar'?'ar':'en';
+      try{localStorage.setItem('itsm_lang',lang);}catch(e){}
+      document.documentElement.lang=lang;
+      document.documentElement.dir='ltr';
+      $('langSelect').value=lang;
+      localizeStatic(); setHeaderDate(); updateMenu(); if(currentUser) render();
+    }
+    async function enter(user){currentUser=user;adminMode=STAFF_ROLES.includes(user.role);authClose();updateMenu();$('name').value=user.name;$('userId').value=user.userId;$('email').value=user.email;$('department').value=user.department;await loadAll();}
+    $('authCloseBtn').onclick=()=>{ if(currentUser) authClose(); };
+    $('logoutBtn').onclick=async()=>{try{await api('/auth/logout',{method:'POST'});}catch{}location.href=BASE+'/login';};
+    const DEPARTMENTS=['IT','HR','Finance','Operations','Other'];
+    // One row of User management: view mode, or inline edit mode for the admin's Edit button.
+    function userRowHtml(u){
+      const roleText=esc(tr(ROLE_LABEL[u.role]||u.role));
+      if(editingUserId===u.id){
+        const depts=[...new Set([...DEPARTMENTS,u.department].filter(Boolean))];
+        return `<tr><td><input data-info-name value="${esc(u.name)}" maxlength="100" style="width:100%"></td><td><input data-info-userid value="${esc(u.userId)}" maxlength="30" style="width:110px"></td><td><input data-info-email type="email" value="${esc(u.email)}" maxlength="190" style="width:100%"></td><td><select data-info-dept>${depts.map(d=>`<option ${d===u.department?'selected':''}>${esc(d)}</option>`).join('')}</select></td><td>${roleText}</td><td><div class="inline-actions"><button class="btn btn-primary btn-sm" data-save-info="${u.id}">${esc(tr('Save'))}</button><button class="btn btn-secondary btn-sm" data-cancel-info="${u.id}">${esc(tr('Cancel'))}</button></div></td></tr>`;
+      }
+      return `<tr><td>${esc(u.name)}</td><td>${esc(u.userId)}</td><td>${esc(u.email)}</td><td>${esc(u.department)}</td><td><select data-user-role="${u.id}">${['admin','employee','support','developer','consultant'].map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${tr(ROLE_LABEL[r])}</option>`).join('')}</select></td><td><div class="inline-actions"><button class="btn btn-secondary btn-sm" data-edit-info="${u.id}">${esc(tr('Edit'))}</button><button class="btn btn-secondary btn-sm" data-save-role="${u.id}">${esc(tr('Save'))}</button></div></td></tr>`;
+    }
+    let editingUserId=null;
+    $('userManagementRows').addEventListener('click',async e=>{
+      const edit=e.target.closest('[data-edit-info]');if(edit){editingUserId=Number(edit.dataset.editInfo);renderAdmin();return;}
+      const cancel=e.target.closest('[data-cancel-info]');if(cancel){editingUserId=null;renderAdmin();return;}
+      const save=e.target.closest('[data-save-info]');if(!save)return;
+      const row=save.closest('tr');
+      const payload={name:row.querySelector('[data-info-name]').value.trim(),userId:row.querySelector('[data-info-userid]').value.trim(),email:row.querySelector('[data-info-email]').value.trim(),department:row.querySelector('[data-info-dept]').value};
+      try{await api('/users/'+save.dataset.saveInfo,{method:'PATCH',body:JSON.stringify(payload)});editingUserId=null;await loadAll();notify('Employee details updated.','success');}catch(err){notify(err.message,'error');}
+    });
+    $('loginForm').addEventListener('submit',async e=>{e.preventDefault();try{const d=await api('/auth/login',{method:'POST',body:JSON.stringify({email:$('loginEmail').value,password:$('loginPassword').value})});$('loginForm').reset();await enter(d.user);notify('Welcome back.','success');}catch(err){notify(err.message,'error');}});
+    $('addEmployeeForm').addEventListener('submit',async e=>{e.preventDefault();try{await api('/users',{method:'POST',body:JSON.stringify({name:$('empName').value.trim(),userId:$('empUserId').value.trim(),department:$('empDepartment').value,email:$('empEmail').value.trim(),password:$('empPassword').value,role:$('empRole').value})});$('addEmployeeForm').reset();await loadAll();notify('Employee account created.','success');}catch(err){notify(err.message,'error');}});
+    $('activitySearch').addEventListener('input',renderActivity);
+    $('activityActionFilter').addEventListener('change',renderActivity);
+    $('activityTiles').addEventListener('click',e=>{const b=e.target.closest('[data-act-filter]');if(!b)return;$('activityActionFilter').value=b.dataset.actFilter;renderActivity();});
+    $('ticketForm').addEventListener('submit',async e=>{e.preventDefault();const body={subject:$('subject').value.trim(),description:$('description').value.trim(),priority:$('priority').value,type:$('ticketType').value,category:$('category').value};try{if(editingId)await api('/tickets/'+editingId,{method:'PATCH',body:JSON.stringify(body)});else await api('/tickets',{method:'POST',body:JSON.stringify(body)});editingId=null;$('ticketForm').reset();$('priority').value='medium';$('name').value=currentUser.name;$('userId').value=currentUser.userId;$('email').value=currentUser.email;$('department').value=currentUser.department;document.querySelector('#ticketForm button[type="submit"]').textContent=tr('Submit ticket');await loadAll();notify('Ticket saved successfully.','success');}catch(err){notify(err.message,'error');}});
+    $('ticketList').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]');if(edit){const t=tickets.find(x=>String(x.id)===edit.dataset.edit);if(!t)return;editingId=t.id;$('subject').value=t.subject;$('description').value=t.description;$('priority').value=t.priority;$('ticketType').value=t.type;$('category').value=t.category;document.querySelector('#ticketForm button[type="submit"]').textContent=tr('Save changes');$('ticketForm').scrollIntoView({behavior:'smooth'});return;}const close=e.target.closest('[data-close]');if(close){try{await api('/tickets/'+close.dataset.close,{method:'PATCH',body:JSON.stringify({status:'closed'})});await loadAll();notify('Ticket closed.','success');}catch(err){notify(err.message,'error');}}});
+    $('statusFilter').onchange=renderTickets;$('adminSearch').oninput=renderAdmin;
+    $('ticketList').addEventListener('click',async e=>{const b=e.target.closest('[data-assign-btn]');if(!b)return;const id=b.dataset.assignBtn;const sel=$('ticketList').querySelector(`[data-assign-select="${id}"]`);try{await api('/tickets/'+id,{method:'PATCH',body:JSON.stringify({assigneeId:sel.value})});await loadAll();notify('Ticket assigned.','success');}catch(err){notify(err.message,'error');}});
+    $('adminRows').addEventListener('click',async e=>{const b=e.target.closest('[data-save-admin]');if(!b)return;const id=b.dataset.saveAdmin;const row=b.closest('tr');const payload={status:row.querySelector(`[data-status="${id}"]`).value,priority:row.querySelector(`[data-priority="${id}"]`).value,comment:row.querySelector(`[data-comment="${id}"]`).value.trim()};if(currentUser.role==='admin'){payload.assigneeId=row.querySelector(`[data-assignee="${id}"]`).value;payload.assignmentGroup=row.querySelector(`[data-group="${id}"]`).value;}try{await api('/tickets/'+id,{method:'PATCH',body:JSON.stringify(payload)});await loadAll();notify('Ticket updated.','success');}catch(err){notify(err.message,'error');}});
+    $('lockBtn').onclick=()=>{notify('Administration remains available to your IT role.');};
+    $('userManagementRows').addEventListener('click',async e=>{const b=e.target.closest('[data-save-role]');if(!b)return;const id=b.dataset.saveRole;const role=$(`userManagementRows`).querySelector(`[data-user-role="${id}"]`).value;try{await api('/users/'+id+'/role',{method:'PATCH',body:JSON.stringify({role})});await loadAll();notify('User role updated.','success');}catch(err){notify(err.message,'error');}});
+    document.querySelectorAll('.nav-link[data-page]').forEach(b=>b.addEventListener('click',()=>{if(!currentUser){location.href=BASE+'/login';return;}if(isAuthPage){$('authScreen').classList.add('hidden');leaveAuthPage();}document.querySelectorAll('.nav-link[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page-view').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));}));
+    /* ---------- Excel export (.xlsx built in the browser, no external library) ---------- */
+    const xmlEsc=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const colLetter=i=>{let n=i+1,s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
+    // Local wall-clock time as an Excel serial number, so Excel treats it as a real, sortable date.
+    const excelSerial=d=>(d.getTime()-d.getTimezoneOffset()*60000)/86400000+25569;
+    const toDate=v=>{if(!v)return null;const d=v instanceof Date?v:new Date(v);return isNaN(d)?null:d;};
+    const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;};
+    const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+    const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_TABLE[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+    // Minimal ZIP writer (stored, no compression), which is all an .xlsx package needs.
+    function makeZip(files){
+      const enc=new TextEncoder(),u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+      const now=new Date();
+      const dosTime=(now.getHours()<<11)|(now.getMinutes()<<5)|((now.getSeconds()/2)|0);
+      const dosDate=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+      const parts=[],central=[];let offset=0;
+      for(const f of files){
+        const name=enc.encode(f.name),data=f.data,crc=crc32(data);
+        const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(dosTime),...u16(dosDate),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)]);
+        const cen=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(dosTime),...u16(dosDate),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset)]);
+        parts.push(local,name,data);central.push(cen,name);
+        offset+=local.length+name.length+data.length;
+      }
+      let cenSize=0;central.forEach(p=>cenSize+=p.length);
+      const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cenSize),...u32(offset),...u16(0)]);
+      return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    }
+    // Colour tones for cells (light fill, bold navy text). Index 6 onwards in cellXfs.
+    const TONE_NAMES=['red','orange','yellow','green','blue','gray','purple'];
+    const TONE_FILL={red:'FFFEE2E2',orange:'FFFFEDD5',yellow:'FFFEF9C3',green:'FFDCFCE7',blue:'FFDBEAFE',gray:'FFE2E8F0',purple:'FFEDE9FE'};
+    const TONE_XF0=6, BOLD_XF=TONE_XF0+TONE_NAMES.length;
+    const TONE_PRIORITY=v=>({Critical:'red',High:'orange',Medium:'yellow',Low:'green'})[v];
+    const TONE_STATUS=v=>({Open:'blue','In progress':'yellow',Pending:'orange',Resolved:'green',Closed:'gray'})[v];
+    const TONE_ACTION=v=>({Created:'green',Updated:'blue','IT update':'orange',Comment:'purple',Closed:'gray'})[v];
+    // Adds the fills, a bold font and the cell formats used by the tones to the base styles.
+    function addToneStyles(x){
+      const fills=TONE_NAMES.map(n=>`<fill><patternFill patternType="solid"><fgColor rgb="${TONE_FILL[n]}"/><bgColor indexed="64"/></patternFill></fill>`).join('');
+      const boldFont='<font><b/><sz val="10"/><color rgb="FF1F3A5F"/><name val="Calibri"/><family val="2"/></font>';
+      const toneXfs=TONE_NAMES.map((n,k)=>`<xf numFmtId="0" fontId="2" fillId="${4+k}" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`).join('');
+      const boldXf='<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>';
+      return x
+        .replace('<fonts count="2">','<fonts count="3">').replace('</fonts>',boldFont+'</fonts>')
+        .replace('<fills count="4">',`<fills count="${4+TONE_NAMES.length}">`).replace('</fills>',fills+'</fills>')
+        .replace('<cellXfs count="6">',`<cellXfs count="${TONE_XF0+TONE_NAMES.length+1}">`).replace('</cellXfs>',toneXfs+boldXf+'</cellXfs>');
+    }
+    // cols: [{h:'Header', w:width, t:'text'|'date', bold?:true, tone?:value=>toneName}]  rows: arrays of values in the same order
+    function buildXlsx(sheetName,cols,rows){
+      const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+      const last=cols.length-1,lastRow=rows.length+1;
+      const ref=`A1:${colLetter(last)}${lastRow}`;
+      // Row heights: estimate wrapped lines so long descriptions are not cut off.
+      const lineCount=(text,w)=>String(text).split('\n').reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/Math.max(1,w*1.1))),0);
+      let sheetRows=`<row r="1" ht="30" customHeight="1">${cols.map((c,i)=>`<c r="${colLetter(i)}1" s="1" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(c.h)}</t></is></c>`).join('')}</row>`;
+      rows.forEach((vals,ri)=>{
+        const r=ri+2,zebra=ri%2===1;
+        let maxLines=1;
+        const cells=vals.map((v,ci)=>{
+          const col=cols[ci],ref2=`${colLetter(ci)}${r}`;
+          if(col.t==='date'){
+            const d=toDate(v);if(!d)return '';
+            return `<c r="${ref2}" s="${zebra?5:3}"><v>${excelSerial(d)}</v></c>`;
+          }
+          const text=v==null?'':String(v);
+          if(text==='')return `<c r="${ref2}" s="${zebra?4:2}"/>`;
+          maxLines=Math.max(maxLines,lineCount(text,col.w));
+          const tone=col.tone?col.tone(text):null;
+          const s=(tone&&TONE_NAMES.includes(tone))?TONE_XF0+TONE_NAMES.indexOf(tone):(col.bold?BOLD_XF:(zebra?4:2));
+          return `<c r="${ref2}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(text)}</t></is></c>`;
+        }).join('');
+        // Excel rejects row heights above 409pt, so the estimate is capped there.
+        const ht=Math.min(409,Math.max(18,maxLines*15+4));
+        sheetRows+=`<row r="${r}" ht="${ht}" customHeight="1">${cells}</row>`;
+      });
+      const colsXml=cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c.w}" customWidth="1"/>`).join('');
+      const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="${NS}" xmlns:r="${RNS}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="${ref}"/><sheetViews><sheetView workbookViewId="0" zoomScale="100"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${colsXml}</cols><sheetData>${sheetRows}</sheetData><autoFilter ref="${ref}"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+      const border='<border><left style="thin"><color rgb="FFD0D7E2"/></left><right style="thin"><color rgb="FFD0D7E2"/></right><top style="thin"><color rgb="FFD0D7E2"/></top><bottom style="thin"><color rgb="FFD0D7E2"/></bottom><diagonal/></border>';
+      const stylesBase=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="${NS}"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd\\ hh:mm"/></numFmts><fonts count="2"><font><sz val="10"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF2F6FA"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${border}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+      const styles=addToneStyles(stylesBase);
+      const sn=xmlEsc(sheetName).slice(0,31);
+      const workbook=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="${NS}" xmlns:r="${RNS}"><bookViews><workbookView/></bookViews><sheets><sheet name="${sn}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${sn}'!$A$1:$${colLetter(last)}$${lastRow}</definedName></definedNames></workbook>`;
+      const contentTypes=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+      const rootRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+      const wbRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${RNS}/styles" Target="styles.xml"/></Relationships>`;
+      const enc=new TextEncoder();
+      return makeZip([
+        {name:'[Content_Types].xml',data:enc.encode(contentTypes)},
+        {name:'_rels/.rels',data:enc.encode(rootRels)},
+        {name:'xl/workbook.xml',data:enc.encode(workbook)},
+        {name:'xl/_rels/workbook.xml.rels',data:enc.encode(wbRels)},
+        {name:'xl/styles.xml',data:enc.encode(styles)},
+        {name:'xl/worksheets/sheet1.xml',data:enc.encode(sheet)},
+      ]);
+    }
+    function downloadXlsx(filename,sheetName,cols,rows){
+      const url=URL.createObjectURL(buildXlsx(sheetName,cols,rows));
+      const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    // Dashboard: all tickets
+    $('exportBtn').onclick=()=>{
+      const cols=[
+        {h:'Ticket',w:16,bold:true},{h:'Subject',w:38},{h:'Requester',w:20},{h:'Employee ID',w:12},{h:'Email',w:30},
+        {h:'Department',w:16},{h:'Type',w:16},{h:'Category',w:14},{h:'Priority',w:11,tone:TONE_PRIORITY},{h:'Status',w:13,tone:TONE_STATUS},
+        {h:'Assignee',w:20},{h:'Group',w:20},{h:'Created',w:18,t:'date'},{h:'SLA due',w:18,t:'date'},{h:'Description',w:55},
+      ];
+      const rows=tickets.map(t=>[t.ticketNumber,t.subject,t.name,t.userId,t.email,t.department,t.type,t.category,
+        priorities[t.priority]||t.priority,labels[t.status]||t.status,t.assignee||'Unassigned',t.assignmentGroup,
+        toDate(t.createdAt),toDate(t.slaDue),t.description]);
+      downloadXlsx(`it-tickets-${stamp()}.xlsx`,'Tickets',cols,rows);
+    };
+    // Activity logs: the rows currently shown (respects the ticket-number search)
+    $('activityExportBtn').onclick=()=>{
+      const list=activityFiltered();
+      const cols=[{h:'Date',w:18,t:'date'},{h:'Ticket',w:16,bold:true},{h:'Subject',w:40},{h:'Action',w:16,tone:TONE_ACTION},{h:'Details',w:50},{h:'By',w:22}];
+      const rows=list.map(a=>[toDate(a.at),a.ticketId||'-',a.subject||'',a.action,a.details||'',a.byName||'System']);
+      downloadXlsx(`it-activity-logs-${stamp()}.xlsx`,'Activity Logs',cols,rows);
+    };
+    setHeaderDate();$('year').textContent=new Date().getFullYear();
+
+    $('langSelect').addEventListener('change',e=>setLang(e.target.value));
+    setLang(lang);
+    if(window.FUSION_AUTH){
+      // Oracle Fusion mode: employees sign in with their Fusion username.
+      $('loginLabel').textContent=tr('Username');
+      $('loginEmail').placeholder='E2817';
+    }
+    (async()=>{try{const d=await api('/auth/me');if(d.user){await enter(d.user);}else{guestStart();}}catch(e){notify('Cannot connect to the server. Make sure Apache and MySQL are running in AMPPS and check .env.','error');guestStart();}})();
+  })();
+  </script>
+</body>
+</html>
